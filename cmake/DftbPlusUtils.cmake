@@ -148,6 +148,10 @@ function (dftbp_add_fypp_defines fyppflags)
     list(APPEND _fyppflags -DWITH_UNIT_TESTS)
   endif()
 
+  if(WITH_AIM_WFX)
+    list(APPEND _fyppflags -DWITH_AIM_WFX)
+  endif()
+
   set(${fyppflags} ${_fyppflags} PARENT_SCOPE)
 
 endfunction()

@@ -870,6 +870,9 @@ module dftbp_dftbplus_initprogram
     !> Produce detailed.tag
     logical :: tWriteResultsTag
 
+    !> Produce AIM-WFX-3.0 (.aim.wfx) export
+    logical :: tWriteAIMWFX = .false.
+
     !> Produce detailed.out
     logical :: tWriteDetailedOut
 
@@ -3104,6 +3107,7 @@ contains
     this%tWriteAutotest = env%tGlobalLead .and. input%ctrl%tWriteTagged
     this%tWriteDetailedXML = env%tGlobalLead .and. input%ctrl%tWriteDetailedXML
     this%tWriteResultsTag = env%tGlobalLead .and. input%ctrl%tWriteResultsTag
+    this%tWriteAIMWFX = input%ctrl%tWriteAIMWFX
     this%tWriteCharges = env%tGlobalLead .and. input%ctrl%tWriteCharges
     this%tWriteDetailedOut = env%tGlobalLead .and. input%ctrl%tWriteDetailedOut .and.&
         & .not. this%tRestartNoSC

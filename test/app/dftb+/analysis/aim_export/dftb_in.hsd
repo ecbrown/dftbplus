@@ -1,0 +1,34 @@
+Geometry = GenFormat {
+  2 C
+  H
+    1  1   0.000000000000   0.000000000000  -0.371000000000
+    2  1   0.000000000000   0.000000000000   0.371000000000
+}
+
+Driver = {}
+
+Hamiltonian = DFTB {
+  SCC = Yes
+  SCCTolerance = 1.0E-10
+  MaxAngularMomentum = {
+    H = "s"
+  }
+  SlaterKosterFiles = Type2FileNames {
+    Prefix = "slakos/origin/mio-1-1/"
+    Separator = "-"
+    Suffix = ".skf"
+  }
+}
+
+Options = {
+  WriteAutotestTag = Yes
+  WriteAIMWFX = Yes
+}
+
+ParserOptions = {
+  ParserVersion = 15
+}
+
+Parallel = {
+  UseOmpThreads = Yes
+}

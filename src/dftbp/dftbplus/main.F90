@@ -59,6 +59,7 @@ module dftbp_dftbplus_main
   use dftbp_dftb_spinorbit, only : addOnsiteSpinOrbitHam, getOnsiteSpinOrbitEnergy
   use dftbp_dftb_stress, only : getBlockiStress, getBlockStress, getkineticstress, getNonSCCStress
   use dftbp_dftb_thirdorder, only : TThirdOrder
+  use dftbp_dftbplus_aimexport, only : aim_dftbplus_export
   use dftbp_dftbplus_apicallback, only : TAPICallback
   use dftbp_dftbplus_eigenvects, only : diagDenseMtx
   use dftbp_dftbplus_forcetypes, only : forceTypes
@@ -546,6 +547,8 @@ contains
           & this%nSpin, size(this%eigen, dim=1), this%nOrb, this%kPoint, this%kWeight,&
           & this%filling, this%occNatural)
     end if
+
+    call aim_dftbplus_export(env, this)
 
     call env%globalTimer%stopTimer(globalTimers%postGeoOpt)
 

@@ -4230,6 +4230,7 @@ contains
     call getChildValue(node, "WriteAutotestTag", ctrl%tWriteTagged, .false.)
     call getChildValue(node, "WriteDetailedXML", ctrl%tWriteDetailedXML, .false.)
     call getChildValue(node, "WriteResultsTag", ctrl%tWriteResultsTag, .false.)
+    call getChildValue(node, "WriteAIMWFX", ctrl%tWriteAIMWFX, .false.)
 
     if (.not.(ctrl%tMD.or.ctrl%isGeoOpt.or.allocated(ctrl%geoOpt))) then
       if (ctrl%tSCC) then
