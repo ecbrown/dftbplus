@@ -1,6 +1,7 @@
 set(curdir ${CMAKE_CURRENT_SOURCE_DIR})
 
 set(sources-fpp
+  ${curdir}/aim_dftbplus_bridge.F90
   ${curdir}/aimexport.F90
   ${curdir}/apicallback.F90
   ${curdir}/eigenvects.F90
@@ -26,8 +27,10 @@ if(WITH_API)
 endif()
 
 set(sources-c
+  ${curdir}/aim_dftbplus_bridge.c
   ${curdir}/aim_dftbplus_h5.c
 )
+set_property(SOURCE ${curdir}/aim_dftbplus_bridge.c PROPERTY C_STANDARD 17)
 set_property(SOURCE ${curdir}/aim_dftbplus_h5.c PROPERTY C_STANDARD 17)
 
 add_subdirectory(input)

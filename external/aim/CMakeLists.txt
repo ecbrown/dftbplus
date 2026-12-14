@@ -1,0 +1,22 @@
+add_library(dftbplus_aim_direct STATIC aim.c)
+target_include_directories(dftbplus_aim_direct PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
+
+if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+  set_source_files_properties(aim.c PROPERTIES COMPILE_OPTIONS "-std=c17;-ffp-contract=off")
+endif()
+
+if(WITH_AIM_H5)
+  target_compile_definitions(dftbplus_aim_direct PRIVATE AIM_HAVE_HDF5=1)
+  if(HDF5_C_INCLUDE_DIRS)
+    target_include_directories(dftbplus_aim_direct PRIVATE ${HDF5_C_INCLUDE_DIRS})
+  endif()
+  if(HDF5_C_LIBRARIES)
+    target_link_libraries(dftbplus_aim_direct PUBLIC ${HDF5_C_LIBRARIES})
+  endif()
+endif()
+
+find_package(Threads QUIET)
+if(TARGET Threads::Threads)
+  target_link_libraries(dftbplus_aim_direct PUBLIC Threads::Threads)
+endif()
+target_link_libraries(dftbplus_aim_direct PUBLIC m)

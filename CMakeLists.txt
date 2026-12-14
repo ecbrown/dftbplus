@@ -156,6 +156,10 @@ if(WITH_AIM_H5)
   endif()
 endif()
 
+if(AIM_DIRECT)
+  message(STATUS "DFTB+ AIM_DIRECT enabled: building direct libaim 0.0.1 C17 bridge")
+endif()
+
 if(WITH_CHIMES)
   set(WITH_CXX TRUE)
 endif()
@@ -204,6 +208,10 @@ add_subdirectory(external/xmlf90 EXCLUDE_FROM_ALL)
 
 # Include ddCOSMO library
 add_subdirectory(external/ddcosmo EXCLUDE_FROM_ALL)
+
+if(AIM_DIRECT)
+  add_subdirectory(external/aim EXCLUDE_FROM_ALL)
+endif()
 
 if(WITH_SOCKETS)
   add_subdirectory(external/fsockets EXCLUDE_FROM_ALL)

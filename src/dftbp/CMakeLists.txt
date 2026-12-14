@@ -168,6 +168,12 @@ if(WITH_AIM_H5)
   target_link_libraries(dftbplus PUBLIC ${HDF5_C_LIBRARIES})
 endif()
 
+if(AIM_DIRECT)
+  target_compile_definitions(dftbplus PRIVATE DFTBPLUS_AIM_DIRECT)
+  target_include_directories(dftbplus PRIVATE ${projectdir}/external/aim)
+  target_link_libraries(dftbplus PRIVATE dftbplus_aim_direct)
+endif()
+
 
 # Installation
 

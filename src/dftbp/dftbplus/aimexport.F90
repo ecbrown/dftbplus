@@ -19,6 +19,7 @@ module dftbp_dftbplus_aimexport
   use dftbp_common_hamiltoniantypes, only : hamiltonianTypes
   use dftbp_common_release, only : releaseName
   use dftbp_dftb_spin, only : qm2ud
+  use dftbp_dftbplus_aimbridge, only : aim_dftbplus_direct_analyze, aim_dftbplus_direct_available
   use dftbp_dftbplus_initprogram, only : TDftbPlusMain
   use dftbp_type_commontypes, only : TOrbitals
 #:if WITH_MPI
@@ -1024,6 +1025,20 @@ contains
         & merge(1_c_int32_t, 0_c_int32_t, hasReal), eigReFlat, &
         & merge(1_c_int32_t, 0_c_int32_t, hasCplx), eigImFlat, &
         & int(nExc, c_int32_t), casidaArr, int(nNat, c_int32_t), natOccArr)
+
+    if (rc == 0 .and. aim_dftbplus_direct_available()) then
+      block
+        character(len=:), allocatable :: directEnv
+        integer :: nCps, nBasins, drc
+        call getEnvVar('DFTBPLUS_AIM_DIRECT', directEnv)
+        if (allocated(directEnv)) then
+          if (trim(adjustl(directEnv)) == '1') then
+            drc = aim_dftbplus_direct_analyze(outPath, nAtom, main%coord0(1:3, 1:nAtom), &
+                & real(atZ, dp), real(atZVal, dp), real(aQOut, dp), 0, nCps, nBasins)
+          end if
+        end if
+      end block
+    end if
 
   end subroutine aim_dftbplus_write_h5_file
 

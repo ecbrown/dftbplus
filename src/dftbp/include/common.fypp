@@ -42,6 +42,7 @@
 #:set ELPA_HAS_SETUP_GPU = defined('ELPA_HAS_SETUP_GPU')
 #:set WITH_AIM_WFX = defined('WITH_AIM_WFX')
 #:set WITH_AIM_H5 = defined('WITH_AIM_H5')
+#:set AIM_DIRECT = defined('AIM_DIRECT')
 
 
 #!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
