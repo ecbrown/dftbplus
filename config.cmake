@@ -49,6 +49,8 @@ option(WITH_CHIMES "Whether repulsive corrections via the ChIMES library should 
 
 option(WITH_AIM_WFX "Whether standalone AIM-WFX-3.0 / PGA-WFX-2.0 exporter should be included" TRUE)
 
+option(WITH_AIM_H5 "Whether canonical 14-group AIM HDF5 (.h5 / .aimh5, libver V110) exporter should be included" TRUE)
+
 option(WITH_API "Whether public API should be included and the DFTB+ library installed" TRUE)
 # Turn this on, if you want to use the DFTB+ library to integrate DFTB+ into other software
 # packages. (Otherwise only a stripped down version of the library without the public API is built.)

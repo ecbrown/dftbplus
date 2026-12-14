@@ -493,6 +493,7 @@ module dftbp_dftbplus_inputdata
     logical :: tWriteDetailedXML = .false.
     logical :: tWriteResultsTag = .false.
     logical :: tWriteAIMWFX = .false.
+    logical :: tWriteAIMH5 = .false.
     logical :: tWriteDetailedOut = .true.
     logical :: tWriteBandDat = .true.
     logical :: oldSKInter = .false.

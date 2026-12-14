@@ -25,6 +25,12 @@ if(WITH_API)
   list(APPEND sources-fpp ${curdir}/mainapi.F90)
 endif()
 
+set(sources-c
+  ${curdir}/aim_dftbplus_h5.c
+)
+set_property(SOURCE ${curdir}/aim_dftbplus_h5.c PROPERTY C_STANDARD 17)
+
 add_subdirectory(input)
 
 set(ALL-SOURCES-FPP ${ALL-SOURCES-FPP} ${sources-fpp} PARENT_SCOPE)
+set(ALL-SOURCES-C ${ALL-SOURCES-C} ${sources-c} PARENT_SCOPE)

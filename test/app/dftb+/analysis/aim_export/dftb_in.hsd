@@ -23,6 +23,7 @@ Hamiltonian = DFTB {
 Options = {
   WriteAutotestTag = Yes
   WriteAIMWFX = Yes
+  WriteAIMH5 = Yes
 }
 
 ParserOptions = {

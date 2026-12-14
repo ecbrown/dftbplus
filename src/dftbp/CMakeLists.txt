@@ -162,6 +162,12 @@ if(WITH_MAGMA)
   target_link_libraries(dftbplus PUBLIC Magma::Magma)
 endif()
 
+if(WITH_AIM_H5)
+  target_compile_definitions(dftbplus PRIVATE DFTBPLUS_WITH_AIM_H5)
+  target_include_directories(dftbplus PRIVATE ${HDF5_C_INCLUDE_DIRS})
+  target_link_libraries(dftbplus PUBLIC ${HDF5_C_LIBRARIES})
+endif()
+
 
 # Installation
 

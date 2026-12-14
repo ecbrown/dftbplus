@@ -4231,6 +4231,7 @@ contains
     call getChildValue(node, "WriteDetailedXML", ctrl%tWriteDetailedXML, .false.)
     call getChildValue(node, "WriteResultsTag", ctrl%tWriteResultsTag, .false.)
     call getChildValue(node, "WriteAIMWFX", ctrl%tWriteAIMWFX, .false.)
+    call getChildValue(node, "WriteAIMH5", ctrl%tWriteAIMH5, .false.)
 
     if (.not.(ctrl%tMD.or.ctrl%isGeoOpt.or.allocated(ctrl%geoOpt))) then
       if (ctrl%tSCC) then

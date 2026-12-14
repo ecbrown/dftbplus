@@ -147,6 +147,15 @@ if(WITH_MAGMA)
   list(APPEND PKG_CONFIG_REQUIRES magma)
 endif()
 
+if(WITH_AIM_H5)
+  find_package(HDF5 COMPONENTS C QUIET)
+  if(NOT HDF5_FOUND AND NOT HDF5_C_FOUND)
+    message(WARNING "HDF5 C library not found; disabling WITH_AIM_H5")
+    set(WITH_AIM_H5 FALSE CACHE BOOL
+      "Whether canonical 14-group AIM HDF5 (.h5 / .aimh5, libver V110) exporter should be included" FORCE)
+  endif()
+endif()
+
 if(WITH_CHIMES)
   set(WITH_CXX TRUE)
 endif()

@@ -873,6 +873,9 @@ module dftbp_dftbplus_initprogram
     !> Produce AIM-WFX-3.0 (.aim.wfx) export
     logical :: tWriteAIMWFX = .false.
 
+    !> Produce canonical 14-group AIM HDF5 (.aim.h5) export
+    logical :: tWriteAIMH5 = .false.
+
     !> Produce detailed.out
     logical :: tWriteDetailedOut
 
@@ -3108,6 +3111,7 @@ contains
     this%tWriteDetailedXML = env%tGlobalLead .and. input%ctrl%tWriteDetailedXML
     this%tWriteResultsTag = env%tGlobalLead .and. input%ctrl%tWriteResultsTag
     this%tWriteAIMWFX = input%ctrl%tWriteAIMWFX
+    this%tWriteAIMH5 = input%ctrl%tWriteAIMH5
     this%tWriteCharges = env%tGlobalLead .and. input%ctrl%tWriteCharges
     this%tWriteDetailedOut = env%tGlobalLead .and. input%ctrl%tWriteDetailedOut .and.&
         & .not. this%tRestartNoSC

@@ -152,6 +152,10 @@ function (dftbp_add_fypp_defines fyppflags)
     list(APPEND _fyppflags -DWITH_AIM_WFX)
   endif()
 
+  if(WITH_AIM_H5)
+    list(APPEND _fyppflags -DWITH_AIM_H5)
+  endif()
+
   set(${fyppflags} ${_fyppflags} PARENT_SCOPE)
 
 endfunction()
