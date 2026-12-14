@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 Eric Brown */
 /*
  * aim_dftbplus_bridge.c — Optional direct libaim 0.0.1 ISO C17 bridge for DFTB+
  *
